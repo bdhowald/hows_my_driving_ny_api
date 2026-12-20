@@ -52,6 +52,8 @@ const returnResponse = ({
       'Cache-Control',
       'public, max-age=3600, stale-while-revalidate=600'
     )
+  } else {
+    responseObject.setHeader('Cache-Control', 'no-store')
   }
 
   const stringifiedBody = JSON.stringify(responseBody, (_, value) => {
