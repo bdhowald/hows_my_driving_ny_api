@@ -128,11 +128,20 @@ const getAndProcessApiLookup = async (
       ...getMixpanelErrorPayload(error),
     })
 
+    const isOpenDataApiOutage =
+      error &&
+      typeof error === 'object' &&
+      'status' in error &&
+      error.status === HttpStatusCode.ServiceUnavailable
+
+    const errorString = isOpenDataApiOutage
+      ? 'Sorry, there was an error querying open data for ' +
+        vehicle.originalString
+      : 'The NYC Open Data APIs appear to be offline (status page: https://status.socrata.com). Please try your search later.'
+
     return {
       ...openDataQueryErrorPartialResponse,
-      error:
-        'Sorry, there was an error querying open data for ' +
-        vehicle.originalString,
+      error: errorString,
     }
   }
 
