@@ -19,6 +19,7 @@ class MixpanelWithCircuitBreaker {
     if (useMixpanelLogging) {
       const currentEventCount = this.eventMap.get(eventName) ?? 0
       if (currentEventCount % 100 === 0) {
+        console.log('\n\n\nprinting event logs:\n\n\n')
         console.log([...this.eventMap.entries()])
       }
       this.eventMap.set(eventName, currentEventCount + 1)
