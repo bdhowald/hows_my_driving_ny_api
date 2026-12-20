@@ -4,11 +4,9 @@ import FeatureFlags from 'utils/featureFlags/featureFlags'
 
 class MixpanelWithCircuitBreaker {
   mixpanelInstance: Mixpanel
-  eventMap: Map<string, number>
 
   constructor(mixpanelInstance: Mixpanel) {
     this.mixpanelInstance = mixpanelInstance
-    this.eventMap = new Map<string, number>()
   }
 
   track(eventName: string, properties: PropertyDict) {
@@ -17,12 +15,7 @@ class MixpanelWithCircuitBreaker {
     ) as boolean
 
     if (useMixpanelLogging) {
-      const currentEventCount = this.eventMap.get(eventName) ?? 0
-      if (currentEventCount % 100 === 0) {
-        console.log('\n\n\nprinting event logs:\n\n\n')
-        console.log([...this.eventMap.entries()])
-      }
-      this.eventMap.set(eventName, currentEventCount + 1)
+      console.log(eventName)
 
       return this.mixpanelInstance.track(eventName, properties)
     }
