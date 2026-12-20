@@ -65,12 +65,12 @@ const trackOpenDataRequestTime = {
   variations: [
     {
       name: 'on',
-      percentage: 100,
+      percentage: 0,
       value: true,
     },
     {
       name: 'off',
-      percentage: 0,
+      percentage: 100,
       value: false,
     },
   ],
