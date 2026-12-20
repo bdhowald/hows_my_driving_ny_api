@@ -11,12 +11,12 @@ class MixpanelWithCircuitBreaker {
 
   track(eventName: string, properties: PropertyDict) {
     const useMixpanelLogging = FeatureFlags.getFeatureFlagValue(
-      FeatureFlags.featureFlags.useSocrataSodaV3Api
+      FeatureFlags.featureFlags.useMixpanelLogging
     ) as boolean
 
-    if (useMixpanelLogging) {
-      console.log(eventName)
+    console.log(eventName)
 
+    if (useMixpanelLogging) {
       return this.mixpanelInstance.track(eventName, properties)
     }
   }
