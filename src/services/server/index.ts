@@ -38,6 +38,8 @@ const returnResponse = ({
 }: ReturnResponseProps) => {
   responseObject.setHeader('Content-Type', 'application/json; charset=utf-8')
   responseObject.setHeader('Access-Control-Allow-Origin', '*')
+  responseObject.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS')
+  responseObject.setHeader('Access-Control-Allow-Headers', 'Content-Type')
 
   responseObject.statusCode = httpStatusCode
 
@@ -102,10 +104,6 @@ const returnResponse = ({
 const createServer = () =>
   http.createServer(
     async (request: http.IncomingMessage, response: http.ServerResponse) => {
-      // Set response headers
-      response.setHeader('Content-Type', 'application/json;charset=utf-8')
-      response.setHeader('Access-Control-Allow-Origin', '*')
-
       const acceptEncoding = request.headers['accept-encoding'] || ''
       const useGZip = acceptEncoding.includes('gzip')
 
